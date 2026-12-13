@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://trmnl.com/css/latest/plugins.css">
+    <script src="https://trmnl.com/js/latest/plugins.js"></script>
+</head>
+<body class="environment trmnl">
+    <div class="screen">
+        <div class="view view--full">
+            <div class="layout">
+                <div class="columns">
+                    <div class="column">
+                        {% if error %}
+                            <div class="richtext richtext--center">
+                                <span class="title">Error</span>
+                                <div class="content">{{ error }}</div>
+                            </div>
+                        {% else %}
+                            <div class="richtext richtext--left">
+                                <span class="title">{{ ticker }}</span>
+                                <div class="content">
+                                    Price: ${{ currentPrice }}<br/>
+                                    Shares: {{ shares | number_with_delimiter }}<br/>
+                                    Value: ${{ usdValue | number_with_delimiter }}<br/>
+                                    Days: {{ daysUntilVest }}<br/>
+                                    Vests: {{ vestDateFormatted }}
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="title_bar">
+                <img class="image" src="https://trmnl.com/images/plugins/trmnl--render.svg" />
+                <span class="title">Stock Vest</span>
+                <span class="instance">{{ trmnl.plugin_settings.instance_name }}</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

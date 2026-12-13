@@ -1,0 +1,17 @@
+{
+  "name": "trmnl-stock-vest",
+  "version": "1.0.0",
+  "description": "TRMNL plugin for displaying stock vest information with live prices",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "wrangler": "^3.0.0",
+    "typescript": "^5.0.0",
+    "@cloudflare/workers-types": "^4.20231121.0"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+.wrangler
+.DS_Store
+*.log
+npm-debug.log*
+*.swp
+*.swo
+*~
+.env
+.env.local
+.vscode
+.idea
+*.iml
+wrangler.toml.local

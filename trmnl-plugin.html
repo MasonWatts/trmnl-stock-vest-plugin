@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://trmnl.com/css/latest/plugins.css">
+    <script src="https://trmnl.com/js/latest/plugins.js"></script>
+    <style>
+        .stock-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .ticker-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .ticker {
+            font-size: 36px;
+            font-weight: bold;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'JetBrains Mono', monospace;
+            text-align: right;
+        }
+        
+        .vest-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .info-item {
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #000;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .info-value {
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .usd-value {
+            grid-column: 1 / -1;
+            background-color: #e8f5e9;
+            border-left-color: #2e7d32;
+        }
+        
+        .usd-value .info-value {
+            font-size: 28px;
+            color: #1b5e20;
+        }
+        
+        .error-container {
+            padding: 20px;
+            background-color: #ffebee;
+            border-left: 4px solid #c62828;
+            color: #b71c1c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="environment trmnl">
+    <div class="screen">
+        <div class="view view--full">
+            <div class="layout">
+                <div class="columns">
+                    <div class="column">
+                        {% if error %}
+                            <div class="error-container">
+                                <div class="info-label">Error</div>
+                                <div class="info-value" style="font-size: 16px; color: inherit;">{{ error }}</div>
+                            </div>
+                        {% else %}
+                            <div class="stock-container">
+                                <!-- Ticker and Current Price -->
+                                <div class="ticker-price">
+                                    <div class="ticker">{{ ticker }}</div>
+                                    <div class="price">${{ currentPrice }}</div>
+                                </div>
+
+                                <!-- Vest Information Grid -->
+                                <div class="vest-info">
+                                    <div class="info-item">
+                                        <div class="info-label">Shares Vesting</div>
+                                        <div class="info-value">{{ shares | number_with_delimiter }}</div>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <div class="info-label">Days Until Vest</div>
+                                        <div class="info-value">{{ daysUntilVest }}</div>
+                                    </div>
+
+                                    <div class="info-item usd-value">
+                                        <div class="info-label">Current USD Value</div>
+                                        <div class="info-value">${{ usdValue | number_with_delimiter }}</div>
+                                    </div>
+                                </div>
+
+                                <!-- Vest Date -->
+                                <div style="text-align: center; font-size: 14px; color: #888; margin-top: 10px;">
+                                    Vests: {{ vestDateFormatted }}
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Title Bar -->
+            <div class="title_bar">
+                <img class="image" src="https://trmnl.com/images/plugins/trmnl--render.svg" />
+                <span class="title">Stock Vest</span>
+                <span class="instance">{{ trmnl.plugin_settings.instance_name }}</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
