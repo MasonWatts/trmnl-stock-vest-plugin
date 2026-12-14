@@ -2,6 +2,8 @@
 
 A Cloudflare Worker that powers a TRMNL ePaper display showing real-time stock vest information: ticker, current price, shares vesting, USD value, and days until vest date.
 
+![Screenshot](assets/preview.png)
+
 ## How It Works
 
 Your TRMNL device polls every 15 minutes → Cloudflare Worker fetches live price from finnhub → renders HTML as PNG → device displays image.
