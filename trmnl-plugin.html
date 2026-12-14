@@ -1,161 +1,43 @@
-<div class="screen">
-  <style>
-        .stock-container {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            justify-content: center;
-            gap: 20px;
-        }
-        
-        .ticker-price {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            background-color: #f0f0f0;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        
-        .ticker {
-            font-size: 36px;
-            font-weight: bold;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        
-        .price {
-            font-size: 28px;
-            font-weight: bold;
-            font-family: 'JetBrains Mono', monospace;
-            text-align: right;
-        }
-        
-        .vest-info {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 15px 0;
-        }
-        
-        .info-item {
-            padding: 15px;
-            background-color: #f9f9f9;
-            border-left: 4px solid #000;
-        }
-        
-        .info-label {
-            font-size: 12px;
-            font-weight: bold;
-            color: #666;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-        
-        .info-value {
-            font-size: 20px;
-            font-weight: bold;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        
-        .usd-value {
-            grid-column: 1 / -1;
-            background-color: #e8f5e9;
-            border-left-color: #2e7d32;
-        }
-        
-        .usd-value .info-value {
-            font-size: 28px;
-            color: #1b5e20;
-        }
-        
-        .day-change {
-            grid-column: 1 / -1;
-            background-color: #fff3e0;
-            border-left-color: #f57c00;
-        }
-        
-        .day-change.positive {
-            background-color: #e8f5e9;
-            border-left-color: #2e7d32;
-        }
-        
-        .day-change.positive .info-value {
-            color: #1b5e20;
-        }
-        
-        .day-change.negative {
-            background-color: #ffebee;
-            border-left-color: #c62828;
-        }
-        
-        .day-change.negative .info-value {
-            color: #b71c1c;
-        }
-        
-        .day-change .info-value {
-            font-size: 20px;
-            color: #e65100;
-        }
-        
-        .error-container {
-            padding: 20px;
-            background-color: #ffebee;
-            border-left: 4px solid #c62828;
-            color: #b71c1c;
-            font-weight: bold;
-        }
-    </style>
-    <div class="view view--full">
-        <div class="layout">
-            <div class="columns">
-                <div class="column">
-                    {% if error %}
-                        <div class="error-container">
-                            <div class="info-label">Error</div>
-                            <div class="info-value" style="font-size: 16px; color: inherit;">{{ error }}</div>
-                        </div>
-                    {% else %}
-                        <div class="stock-container">
-                            <!-- Ticker and Current Price -->
-                            <div class="ticker-price">
-                                <div class="ticker">{{ ticker }}</div>
-                                <div class="price">${{ currentPrice }}</div>
-                            </div>
-
-                            <!-- Vest Information Grid -->
-                            <div class="vest-info">
-                                <div class="info-item">
-                                    <div class="info-label">Shares Vesting</div>
-                                    <div class="info-value">{{ shares | number_with_delimiter }}</div>
-                                </div>
-
-                                <div class="info-item">
-                                    <div class="info-label">Days Until Vest</div>
-                                    <div class="info-value">{{ daysUntilVest }}</div>
-                                </div>
-
-                                <div class="info-item usd-value">
-                                    <div class="info-label">Current USD Value</div>
-                                    <div class="info-value">${{ usdValue | number_with_delimiter }}</div>
-                                </div>
-
-                                <div class="info-item day-change {% if dayChangeDollars >= 0 %}positive{% else %}negative{% endif %}">
-                                    <div class="info-label">Day Change</div>
-                                    <div class="info-value">{% if dayChangeDollars >= 0 %}+{% endif %}${{ dayChangeDollars }} ({{ dayChangePercent }}%)</div>
-                                </div>
-                            </div>
-
-                            <!-- Vest Date -->
-                            <div style="text-align: center; font-size: 14px; color: #888; margin-top: 10px;">
-                                Vests: {{ vestDateFormatted }}
-                            </div>
-                        </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
+<div class="layout layout--col gap--space-between">
+  <div class="grid">
+    <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+        <span class="value value--large value--tnums" data-value-format="true">${{ usdValue | number_with_delimiter }}</span>
+      </div>
     </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="grid" style="gap: 9px;">
+    <div class="item col--span-6">
+      <div class="meta"></div>
+      <div class="content">
+        <span class="value value--tnums" data-value-fit="true">{{ shares | number_with_delimiter }}</span>
+        <span class="label">{{ ticker }} Shares</span>
+      </div>
+    </div>
+
+    <div class="col col--span-7 gap--small">
+      <div class="item">
+        <div class="meta"></div>
+        <div class="content flex flex--row flex--left gap--small">
+          <span class="value value--tnums value--xsmall">{% if dayChangeDollars >= 0 %}+{% endif %}${{ dayChangeDollars }} ({{ dayChangePercent }}%)</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="item">
+        <div class="meta"></div>
+        <div class="content flex flex--row flex--left gap--small">
+          <span class="value value--tnums value--xxsmall">{{ vestDateFormatted }}</span>
+          <span class="label">({{ daysUntilVest }}d)</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="title_bar">
