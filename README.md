@@ -12,9 +12,7 @@ Your TRMNL device polls every 15 minutes → Cloudflare Worker fetches live pric
 - Stock Data: finnhub API (free tier)
 - Deployment: GitHub Actions + Cloudflare Workers
 
-## Deployment
-
-### Option 1: GitHub Actions (Recommended)
+## Deployment via GitHub Actions
 
 Automatic deployment on every push to `main`.
 
@@ -44,24 +42,6 @@ Automatic deployment on every push to `main`.
    ```
 
 Done! Monitor deployment in your repo's Actions tab.
-
-### Option 2: Manual Deployment
-
-1. **Install dependencies**
-   ```bash
-   npm install
-   wrangler login
-   ```
-
-2. **Add account ID to wrangler.toml**
-   ```toml
-   account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
-   ```
-
-3. **Deploy**
-   ```bash
-   wrangler deploy
-   ```
 
 ## TRMNL Plugin Setup
 
@@ -115,67 +95,9 @@ Done! Monitor deployment in your repo's Actions tab.
 
 6. **Add to device** and configure with your stock details
 
-## Display
-
-Shows on your ePaper device:
-```
-┌─────────────────────────────┐
-│  AAPL        $225.50        │
-├──────────────┬──────────────┤
-│ Shares       │ Days Until   │
-│ 1,000        │     145      │
-├──────────────┴──────────────┤
-│    Current Value             │
-│    $225,500.00               │
-└─────────────────────────────┘
-   Vests: Jun 15, 2025
-```
-
-## Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| "No account id found" | Add `account_id = "..."` to `wrangler.toml` |
-| "Authentication failed" | Verify GitHub secrets are set correctly |
-| "Invalid ticker" | Use uppercase ticker (AAPL, not aapl) |
-| "Deployment doesn't trigger" | Check branch is `main`, verify `.github/workflows/deploy.yml` exists |
-
-## Rollback
-
-```bash
-# Revert to previous version
-git revert COMMIT_HASH
-git push origin main
-# GitHub Actions automatically redeploys
-```
-
-## Files
-
-```
-worker.ts                      # Cloudflare Worker backend
-trmnl-plugin.html             # Display template  
-trmnl-plugin-simple.html      # Minimal version for testing
-.github/workflows/deploy.yml  # GitHub Actions workflow
-wrangler.toml                 # Worker config
-package.json                  # Dependencies
-```
-
 ## Security
 
 - API keys stored in GitHub Secrets (never visible)
 - finnhub key passed via query parameter (over HTTPS)
 - Worker uses 5-minute response caching
 - No data stored permanently
-
-## Resources
-
-- **TRMNL Docs**: https://docs.trmnl.com
-- **TRMNL Plugin Strategies**: https://help.trmnl.com/en/articles/17434705-plugin-strategies
-- **TRMNL Form Builder**: https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
-- **Cloudflare Workers**: https://developers.cloudflare.com/workers
-- **Wrangler GitHub Action**: https://github.com/cloudflare/wrangler-action
-- **finnhub API**: https://finnhub.io/docs/api
-
-## License
-
-MIT
