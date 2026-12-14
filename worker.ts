@@ -20,6 +20,8 @@ interface StockData {
   usdValue: number;
   daysUntilVest: number;
   vestDateFormatted: string;
+  dayChangeDollars: number;
+  dayChangePercent: number;
   error?: string;
 }
 
@@ -81,6 +83,8 @@ export default {
       }
 
       const currentPrice = priceData.c; // current price
+      const priceChange = priceData.d || 0; // change in price per share
+      const percentChange = priceData.dp || 0; // change in percent
 
       // Calculate days until vest
       const vestDateObj = new Date(vestDate + 'T00:00:00Z');
@@ -90,6 +94,9 @@ export default {
 
       // Calculate USD value
       const usdValue = shares * currentPrice;
+
+      // Calculate day change for entire vest amount
+      const dayChangeDollars = shares * priceChange;
 
       // Format vest date for display (e.g., "Jan 15, 2025")
       const vestDateFormatted = vestDateObj.toLocaleDateString('en-US', {
@@ -106,6 +113,8 @@ export default {
         usdValue: Math.round(usdValue * 100) / 100,
         daysUntilVest,
         vestDateFormatted,
+        dayChangeDollars: Math.round(dayChangeDollars * 100) / 100,
+        dayChangePercent: Math.round(percentChange * 100) / 100,
       };
 
       return new Response(JSON.stringify(result), {
